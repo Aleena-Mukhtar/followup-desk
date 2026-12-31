@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Follow-up desk</title>
+    <script src="/free-mode.js"></script>
+    <script src="/vendor/aiconnect-elements.js" defer></script>
+    <style>
+      :root {
+        --bg: #f4f5f2; --card: #ffffff; --ink: #17201c; --soft: #66726c; --line: #e2e5df;
+        --accent: #176b54; --accent-ink: #ffffff; --tint: #e6f1ec;
+        --warn: #8a4b0f; --warn-bg: #fcefdc; --late: #9b2c2c; --late-bg: #fbe7e5;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body { background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, sans-serif; }
+      .shell { max-width: 1120px; margin: 0 auto; padding: 28px 24px; }
+      header { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+      .mark { width: 42px; height: 42px; border-radius: 12px; background: var(--accent); color: var(--accent-ink);
+              display: grid; place-items: center; font-size: 22px; }
+      h1 { font-size: 22px; letter-spacing: -0.02em; line-height: 1.2; }
+      header p, .note { color: var(--soft); }
+      .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 20px; align-items: start; }
+      .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
+      .stat, .people { background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+      .stat { padding: 14px 16px; }
+      .stat b { display: block; font-size: 26px; line-height: 1.1; }
+      .stat span { color: var(--soft); font-size: 13px; }
+      h2 { font-size: 15px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+      ul { list-style: none; }
+      li { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 14px 18px; }
+      li + li { border-top: 1px solid var(--line); }
+      .avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--tint); color: var(--accent);
+                display: grid; place-items: center; font-weight: 700; font-size: 13px; }
+      .name { font-weight: 600; }
+      .note { font-size: 13px; }
+      .pill { border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 600; white-space: nowrap;
+              background: var(--bg); color: var(--soft); }
+      .pill.warn { background: var(--warn-bg); color: var(--warn); }
+      .pill.late { background: var(--late-bg); color: var(--late); }
+      .pill.booked { background: var(--tint); color: var(--accent); }
+      .chat { position: sticky; top: 20px; }
+      aiconnect-chat { display: block; --aic-inline-height: min(680px, calc(100vh - 140px));
+                       --aic-accent: var(--accent); --aic-accent-ink: var(--accent-ink); }
+      @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } .chat { position: static; } }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header>
+        <div class="mark" aria-hidden="true">✓</div>
+        <div>
+          <h1>Follow-up desk</h1>
+          <p>See who is waiting, ask the assistant, and approve each callback before it is booked.</p>
+        </div>
+      </header>
+      <main class="layout">
+        <section aria-label="Follow-ups">
+          <div class="stats">
+            <div class="stat"><b id="waiting">0</b><span>Waiting</span></div>
+            <div class="stat"><b id="quiet">0</b><span>Quiet 7+ days</span></div>
+            <div class="stat"><b id="booked">0</b><span>Booked</span></div>
+          </div>
+          <div class="people">
+            <h2>People to follow up</h2>
+            <ul id="list" aria-live="polite"></ul>
+          </div>
+        </section>
+        <section class="chat" aria-label="Assistant">
+          <aiconnect-chat variant="inline" theme="light" mcp="/api/mcp" approval="ask" heading="Follow-up assistant" credit
+            system="You help with a follow-up list. Read the list before answering. Use the date the list tool returns as today. Book a callback only when asked. Keep answers short."
+            suggestions='["Who has been waiting longest?", "Who has been quiet for a week?", "Book a callback for the longest wait next Monday"]'
+            tool-labels='{"list_waiting": "Reading the list", "book_callback": "Booking the callback"}'></aiconnect-chat>
+        </section>
+      </main>
+    </div>
+    <script src="/app.js"></script>
+  </body>
+</html>
